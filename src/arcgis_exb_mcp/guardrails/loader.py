@@ -42,6 +42,13 @@ class AnimationGuardrails(BaseModel):
     max_fps: int = 10
 
 
+class McpServerGuardrails(BaseModel):
+    transport: str = "streamable-http"
+    host: str = "127.0.0.1"
+    port: int = 8000
+    streamable_http_path: str = "/mcp"
+
+
 class BridgeGuardrails(BaseModel):
     enabled: bool = True
     require_token: bool = True
@@ -69,6 +76,7 @@ class GuardrailsConfig(BaseModel):
     map_export: MapExportGuardrails = Field(default_factory=MapExportGuardrails)
     simulation: SimulationGuardrails = Field(default_factory=SimulationGuardrails)
     animation: AnimationGuardrails = Field(default_factory=AnimationGuardrails)
+    mcp_server: McpServerGuardrails = Field(default_factory=McpServerGuardrails)
     bridge: BridgeGuardrails = Field(default_factory=BridgeGuardrails)
     infographics: InfographicsGuardrails = Field(default_factory=InfographicsGuardrails)
     logging: LoggingGuardrails = Field(default_factory=LoggingGuardrails)

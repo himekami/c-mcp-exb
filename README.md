@@ -31,22 +31,39 @@ Copy `config/guardrails.example.yaml` and set `allowed_portal_hosts` for product
 
 ## Run
 
-After install, use the **CLI** (stdio MCP server; suitable for Cursor MCP config):
+After install, use the **CLI**. By default the MCP server listens on **Streamable HTTP** (TCP):
 
 ```bash
 arcgis-exb-mcp
-# or
-c-mcp-exb
+# http://127.0.0.1:8000/mcp
 ```
 
-Equivalent forms:
+Equivalent:
 
 ```bash
-arcgis-exb-mcp serve
+c-mcp-exb serve
 python -m arcgis_exb_mcp serve
 ```
 
-CLI options:
+### MCP HTTP (default)
+
+| Setting | Default |
+|---------|---------|
+| Host | `127.0.0.1` (`mcp_server.host` in guardrails) |
+| Port | **`8000`** (`mcp_server.port`) |
+| Path | `/mcp` |
+
+```bash
+arcgis-exb-mcp serve --host 0.0.0.0 --port 8080
+```
+
+### MCP stdio (Cursor)
+
+```bash
+arcgis-exb-mcp serve --transport stdio
+```
+
+### Other CLI options
 
 ```bash
 arcgis-exb-mcp serve --guardrails config/guardrails.yaml
@@ -62,7 +79,7 @@ arcgis-exb-mcp version
   "mcpServers": {
     "arcgis-exb": {
       "command": "arcgis-exb-mcp",
-      "args": ["serve"],
+      "args": ["serve", "--transport", "stdio"],
       "cwd": "C:\\Users\\AzmiBinAbdulRahman\\ai\\c-mcp-exb",
       "env": {
         "PYTHONPATH": "src",

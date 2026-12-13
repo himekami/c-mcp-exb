@@ -26,6 +26,12 @@ animation:
   max_keyframes: 120
   max_fps: 10
 
+mcp_server:
+  transport: streamable-http
+  host: "127.0.0.1"
+  port: 8000
+  streamable_http_path: "/mcp"
+
 bridge:
   enabled: true
   require_token: true

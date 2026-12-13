@@ -19,8 +19,23 @@ from arcgis_exb_mcp.simulation.scenario import AttributeOverride, Scenario, new_
 from arcgis_exb_mcp.viz.infographic import render_infographic
 
 
-def create_mcp_server(ctx: AppContext) -> FastMCP:
-    mcp = FastMCP("arcgis-exb-mcp", json_response=True)
+def create_mcp_server(
+    ctx: AppContext,
+    *,
+    host: str | None = None,
+    port: int | None = None,
+    streamable_http_path: str | None = None,
+    log_level: str | None = None,
+) -> FastMCP:
+    cfg = ctx.guardrails.mcp_server
+    mcp = FastMCP(
+        "arcgis-exb-mcp",
+        json_response=True,
+        host=host or cfg.host,
+        port=port or cfg.port,
+        streamable_http_path=streamable_http_path or cfg.streamable_http_path,
+        log_level=(log_level or ctx.guardrails.logging.level).upper(),  # type: ignore[arg-type]
+    )
 
     def _log() -> SessionLogAdapter:
         try:
