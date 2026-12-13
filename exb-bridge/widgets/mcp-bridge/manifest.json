@@ -1,0 +1,20 @@
+{
+  "name": "mcp-bridge",
+  "label": "MCP Bridge",
+  "type": "widget",
+  "version": "0.1.0",
+  "exbVersion": "1.22.0",
+  "author": "arcgis-exb-mcp",
+  "description": "Connects Experience Builder to the arcgis-exb-mcp server for map actions and animation.",
+  "copyright": "",
+  "license": "Apache-2.0",
+  "properties": {
+    "hasSettingPage": true,
+    "supportRepeat": false
+  },
+  "translatedLocales": ["en"],
+  "defaultSize": {
+    "width": 280,
+    "height": 120
+  }
+}
