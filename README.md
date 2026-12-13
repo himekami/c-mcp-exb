@@ -31,14 +31,28 @@ Copy `config/guardrails.example.yaml` and set `allowed_portal_hosts` for product
 
 ## Run
 
-```bash
-python -m arcgis_exb_mcp
-```
-
-Or via the console script after install:
+After install, use the **CLI** (stdio MCP server; suitable for Cursor MCP config):
 
 ```bash
 arcgis-exb-mcp
+# or
+c-mcp-exb
+```
+
+Equivalent forms:
+
+```bash
+arcgis-exb-mcp serve
+python -m arcgis_exb_mcp serve
+```
+
+CLI options:
+
+```bash
+arcgis-exb-mcp serve --guardrails config/guardrails.yaml
+arcgis-exb-mcp serve --no-bridge
+arcgis-exb-mcp serve --bridge-host 127.0.0.1 --bridge-port 8765
+arcgis-exb-mcp version
 ```
 
 ## Cursor MCP configuration
@@ -47,8 +61,8 @@ arcgis-exb-mcp
 {
   "mcpServers": {
     "arcgis-exb": {
-      "command": "python",
-      "args": ["-m", "arcgis_exb_mcp"],
+      "command": "arcgis-exb-mcp",
+      "args": ["serve"],
       "cwd": "C:\\Users\\AzmiBinAbdulRahman\\ai\\c-mcp-exb",
       "env": {
         "PYTHONPATH": "src",

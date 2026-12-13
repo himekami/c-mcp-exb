@@ -21,8 +21,24 @@ class AppContext:
     temp_root: Path = field(default_factory=lambda: Path("temp") / "sessions")
 
     @classmethod
-    def create(cls, guardrails_path: Path | None = None) -> AppContext:
+    def create(
+        cls,
+        guardrails_path: Path | None = None,
+        *,
+        bridge_enabled: bool | None = None,
+        bridge_host: str | None = None,
+        bridge_port: int | None = None,
+        log_level: str | None = None,
+    ) -> AppContext:
         guardrails = load_guardrails(guardrails_path)
+        if bridge_enabled is not None:
+            guardrails.bridge.enabled = bridge_enabled
+        if bridge_host is not None:
+            guardrails.bridge.bind_host = bridge_host
+        if bridge_port is not None:
+            guardrails.bridge.bind_port = bridge_port
+        if log_level is not None:
+            guardrails.logging.level = log_level
         logger = setup_logging(guardrails.logging)
         sessions = SessionStore()
         sanitizer = ResponseSanitizer(guardrails.data_privacy)
