@@ -1,0 +1,7 @@
+{
+  "name": "mcp-exb-bridge-repo",
+  "type": "exb-web-extension-repo",
+  "description": "MCP bridge widgets for ArcGIS Experience Builder 1.22",
+  "copyright": "",
+  "license": "Apache-2.0"
+}

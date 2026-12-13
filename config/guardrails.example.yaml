@@ -1,0 +1,45 @@
+version: 1
+
+enterprise:
+  allow_portal_writes: false
+  allow_apply_edits: false
+  allowed_portal_hosts:
+    - "https://gis.example.com"
+  max_request_timeout_sec: 60
+
+data_privacy:
+  max_rows_local: 5000
+  max_rows_in_tool_output: 100
+  max_features_in_bridge_command: 500
+  allow_raw_geometry_in_output: false
+  redact_fields: ["SSN", "EMAIL", "PHONE"]
+  block_attributes_in_logs: true
+
+map_export:
+  allow_map_export: true
+  max_export_pixels: 4096
+
+simulation:
+  max_scenarios_per_session: 10
+  max_ghost_features_per_scenario: 1000
+
+animation:
+  max_keyframes: 120
+  max_fps: 10
+
+bridge:
+  enabled: true
+  require_token: true
+  bind_host: "127.0.0.1"
+  bind_port: 8765
+
+infographics:
+  max_artifacts_per_session: 20
+  max_file_mb: 10
+
+logging:
+  level: INFO
+  log_file: "logs/arcgis-exb-mcp.log"
+  rotate_mb: 50
+  backup_count: 5
+  log_rest_urls: false

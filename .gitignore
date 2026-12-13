@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+logs/
+*.log
+.pytest_cache/
+dist/
+*.egg-info/
+.idea/
+.vscode/
+temp/
+*.png
+!exb-bridge/**/*.png

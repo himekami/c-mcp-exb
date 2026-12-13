@@ -1,0 +1,37 @@
+[project]
+name = "arcgis-exb-mcp"
+version = "0.1.0"
+description = "MCP server for ArcGIS Enterprise 12.1 and Experience Builder 1.22"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp[cli]>=1.28,<2",
+  "arcgis>=2.4.3,<3",
+  "httpx>=0.27",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.0",
+  "pyyaml>=6.0",
+  "pandas>=2.0",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "Pillow>=10.0",
+  "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+arcgis-exb-mcp = "arcgis_exb_mcp.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/arcgis_exb_mcp" = "arcgis_exb_mcp"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
