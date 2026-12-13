@@ -50,8 +50,8 @@ CLI options:
 
 ```bash
 arcgis-exb-mcp serve --guardrails config/guardrails.yaml
-arcgis-exb-mcp serve --no-bridge
-arcgis-exb-mcp serve --bridge-host 127.0.0.1 --bridge-port 8765
+arcgis-exb-mcp serve --no-ex-bridge
+arcgis-exb-mcp serve --ex-bridge-host 127.0.0.1 --ex-bridge-port 8765
 arcgis-exb-mcp version
 ```
 

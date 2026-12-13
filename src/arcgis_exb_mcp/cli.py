@@ -35,20 +35,20 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Path to guardrails YAML (or set ARCGIS_MCP_GUARDRAILS)",
     )
     serve.add_argument(
-        "--no-bridge",
+        "--no-ex-bridge",
         action="store_true",
-        help="Disable the ExB WebSocket bridge gateway",
+        help="Disable the Experience Builder MCP WebSocket bridge (ex-bridge)",
     )
     serve.add_argument(
-        "--bridge-host",
+        "--ex-bridge-host",
         metavar="HOST",
-        help="Override bridge.bind_host from guardrails",
+        help="Override bridge.bind_host from guardrails for the ExB MCP bridge",
     )
     serve.add_argument(
-        "--bridge-port",
+        "--ex-bridge-port",
         type=int,
         metavar="PORT",
-        help="Override bridge.bind_port from guardrails",
+        help="Override bridge.bind_port from guardrails for the ExB MCP bridge",
     )
     serve.add_argument(
         "--log-level",
@@ -105,13 +105,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "serve":
-        bridge_enabled: bool | None = False if args.no_bridge else None
+        bridge_enabled: bool | None = False if args.no_ex_bridge else None
         asyncio.run(
             _run_server(
                 args.guardrails,
                 bridge_enabled=bridge_enabled,
-                bridge_host=args.bridge_host,
-                bridge_port=args.bridge_port,
+                bridge_host=args.ex_bridge_host,
+                bridge_port=args.ex_bridge_port,
                 log_level=args.log_level,
             )
         )
